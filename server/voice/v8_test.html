@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vani · Voice check</title>
+<style>
+body{margin:0;background:#eef5f2;color:#103e39;font:17px/1.5 system-ui}
+main{max-width:580px;margin:8vh auto;padding:24px}
+section{background:white;border:1px solid #cedfda;border-radius:22px;padding:24px}
+h1{font-size:36px;line-height:1.15;letter-spacing:-1px}small{color:#47675f}
+button,select{font:inherit;border:1px solid #abc8be;padding:10px 16px;border-radius:12px;background:white;color:inherit;cursor:pointer;margin:4px 0}
+button{background:#075d52;color:white}button:disabled{opacity:.5}output{display:block;font-size:24px;margin:24px 0}
+</style>
+<main><small>VANI &nbsp; / &nbsp; LOCAL DEMO</small><h1>Talk to Vani</h1>
+<p>Check a fee or book a slot for Vani Demo. Confirmed appointments are saved only in the local sample database.</p>
+<section>
+<select aria-label="Language" id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+<select aria-label="Service or doctor" id="service">
+<optgroup label="Appointments"><option>Dr. Sharma</option><option>Dr. Verma</option><option>Dr. Singh</option><option>Dr. Gupta</option><option>Dr. Kumar</option></optgroup>
+<optgroup label="Fees"><option>ECG</option><option>MRI</option></optgroup></select>
+<p id="question"></p>
+<button id="ask">Ask Vani</button> <button id="mic">Use microphone</button> <button id="play" disabled>Play answer</button>
+<button id="call">Start voice call</button>
+<p id="heard" role="status"></p>
+<div id="doctors" aria-label="Choose a doctor"></div>
+<output id="reply" aria-live="polite"></output><small id="info"></small>
+<div id="choices"></div>
+</section><p id="audio"></p><small>Ask “When is Doctor Sharma available?” Then say “9 IST”, “nine thirty”, “first” or “second”. After the time is read back, say “confirm” or “cancel”. In Hindi try “डॉक्टर शर्मा”, “नौ बजे”, “साढ़े नौ”, “पुष्टि करें” or “रद्द करें”. Browser speech recognition may send audio to its provider. Use sample data only.</small></main>
+<script>
+const el=id=>document.getElementById(id)
+const lang=el('lang'),service=el('service'),ask=el('ask'),play=el('play')
+const mic=el('mic'),Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
+let offer=null,token=null,active=false,recognizer=null,round=0,speed=.9,suggestion=null
+let meter=null,stream=null,context=null,watch=null,restart=null,usePhrases=true
+const silenceMs=400
+function releaseMic(){
+  clearInterval(watch)
+  clearTimeout(restart)
+  stream?.getTracks().forEach(track=>track.stop())
+  context?.close().catch(()=>{})
+  meter=stream=context=null
+}
+async function startListening(){
+  const id=round
+  lock(true)
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext
+    if(Audio&&navigator.mediaDevices?.getUserMedia){
+      context=new Audio()
+      const input=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+      if(id!==round){input.getTracks().forEach(t=>t.stop());return}
+      stream=input
+      meter=context.createAnalyser()
+      meter.fftSize=1024
+      context.createMediaStreamSource(stream).connect(meter)
+    }
+  }catch{if(id===round)releaseMic()}
+  if(id===round)listen()
+}
+
+function timeChoice(input,times){
+  let q=input.toLowerCase().replace(/[०-९]/g,d=>String('०१२३४५६७८९'.indexOf(d)))
+    .replace(/(\d)\.(\d\d)/g,'$1:$2').replace(/[.,?!।]/g,'').replace(/\s+/g,' ').trim()
+  if(/\b(not|except|or|cancel|instead|after|before|tomorrow|later|earlier)\b|नहीं|बाद|पहले से|रद्द| या /.test(q))return -1
+  const half=/half past|सा[ढढ़]़?े|साढ़े/.test(q)
+  const words=['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve']
+  const hindi=['एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह']
+  q=q.replace(/\bthirty\b|तीस/g,'30').replace(/\bnoon\b/g,'12 pm')
+  q=q.split(' ').map(w=>words.includes(w)?words.indexOf(w)+1:hindi.includes(w)?hindi.indexOf(w)+1:w).join(' ')
+  const numbers=q.match(/\d+/g)||[]
+  if(!numbers.length||numbers.length>2)return -1
+  if(numbers.length===1&&/^\d{3,4}$/.test(numbers[0])){
+    const full=numbers.pop()
+    numbers.push(full.slice(0,-2),full.slice(-2))
+  }
+  let hour=Number(numbers[0]),minute=half?30:Number(numbers[1]||0)
+  if(hour>23||minute>59||half&&numbers.length>1)return -1
+  const am=/\d\s*a\s*m\b|morning|सुबह/.test(q),pm=/\d\s*p\s*m\b|evening|afternoon|शाम|दोपहर/.test(q)
+  if(am&&pm||(am||pm)&&(hour>12||hour===0))return -1
+  if(am||pm)hour=hour%12+(pm?12:0)
+  const matches=times.map((s,i)=>{
+    const [h,m]=s.split(':').map(Number)
+    return m===minute&&(hour===h||(!am&&!pm&&hour>=1&&hour<=12&&hour%12===h%12))?i:-1
+  }).filter(i=>i>=0)
+  return matches.length===1?matches[0]:-1
+}
+const call=el('call')
+const doctor=()=>service.value.startsWith('Dr. ') ? service.value.slice(4) : ''
+function lock(value){
+  call.disabled=!Recognition||!window.speechSynthesis||(!active&&value)
+  for(const item of [ask,lang,service,...el('choices').children]) item.disabled=value
+  mic.disabled=value||!Recognition
+  play.disabled=value||!window.speechSynthesis||!el('reply').textContent
+}
+function reset(){
+  window.speechSynthesis?.cancel()
+  suggestion=null
+  el('doctors').textContent=''
+  offer=null
+  token=null
+  el('question').textContent=doctor()?(lang.value==='hi'?service.value+' कब मिलेंगे?':'When is '+service.value+' available?'):
+    (lang.value==='hi'?service.value+' की कीमत क्या है?':'How much does '+service.value+' cost?')
+  for(const id of ['reply','info','audio','choices','heard']) el(id).textContent=''
+  play.disabled=true
+}
+try{lang.value=localStorage.getItem('vani.localVoiceLanguage')==='en'?'en':'hi'}catch{lang.value='hi'}
+lang.onchange=()=>{
+  try{localStorage.setItem('vani.localVoiceLanguage',lang.value)}catch{}
+  reset()
+}
+service.onchange=reset
+reset()
+lock(false)
+if(!Recognition) mic.textContent='Microphone unsupported'
+function normalizeDoctor(text){
+  return text.toLowerCase().replace(/\b(dr|doctor)\b\.?\s*/g,'doctor ')
+    .replace(/\b(?:sha+r?\s*ma+h?|sarmah?|sherma|shaarma|sharmaa|sharmer|charma)\b/g,'sharma')
+    .replace(/\b(?:varma|verma|ver ma|var ma)\b/g,'verma')
+    .replace(/\b(?:singh|sing)\b/g,'singh').replace(/\bgup ta\b/g,'gupta')
+    .replace(/\bku mar\b/g,'kumar').replace(/शरमा/g,'शर्मा').replace(/वरमा/g,'वर्मा')
+}
+const doctorQuestion=/\b(?:dr|doctor|available|availability|appointment|slots?|schedule|timings?|openings?)\b|डॉक्टर|डॉ|कब|मिलेंगे|उपलब्ध|अपॉइंटमेंट/
+function requestedService(text){
+  const names=['शर्मा','वर्मा','सिंह','गुप्ता','कुमार','ईसीजी','एमआरआई']
+  const words=normalizeDoctor(text).replace(/[’']/g,"'").replace(/'s\b/g,'').replace(/[,?!।.]/g,' ').replace(/\s+/g,' ').trim()
+  const matches=Array.from(service.options).filter((option,i)=>{
+    const name=option.value.toLowerCase().replace(/^dr\. /,'')
+    const pattern=new RegExp('(?:^|\\s)(?:'+name+'|'+names[i]+')(?=\\s|$)','u')
+    return pattern.test(words)||words.replace(/ /g,'')===name
+  })
+  if(matches.length!==1)return null
+  const item=matches[0]
+  if(!item.value.startsWith('Dr. '))return item
+  if(/\b(?:cancel|not|except|instead|fee|fees|cost|price|charge|charges)\b|नहीं|रद्द|फीस|शुल्क/.test(words))return null
+  const key=words.replace(/^(?:dr|doctor|डॉक्टर|डॉ)\s*/,'')
+  if(!key.includes(' ')||/\b(?:when|available|availability|free|appointment|slots?|schedule|timings?|openings?|see|meet|book)\b|कब|समय|मिलेंगे|उपलब्ध|अपॉइंटमेंट|खाली/.test(words))return item
+  return null
+}
+function clarifyDoctor(text){
+  const options=Array.from(service.options).filter(o=>o.value.startsWith('Dr. '))
+  const words=normalizeDoctor(text)
+  const named=options.filter(o=>words.includes(o.value.slice(4).toLowerCase()))
+  suggestion=named.length>1?null:named[0]||options.find(o=>o.value===service.value)
+  const hi=lang.value==='hi'
+  const message=suggestion?(hi?suggestion.value+' का समय देखूँ?': 'Did you mean '+suggestion.value+'?'):
+    (hi?'किस डॉक्टर का समय देखूँ?':'Which doctor should I check?')
+  el('heard').textContent='“'+text+'” — '+message
+  el('doctors').textContent=''
+  for(const option of options){
+    const button=document.createElement('button')
+    button.textContent=option.value
+    button.onclick=()=>{
+      const resume=active
+      stopCall()
+      active=resume
+      if(resume)call.textContent='End call'
+      service.value=option.value
+      send()
+    }
+    el('doctors').append(button)
+  }
+  if(active)speak(message)
+}
+ask.onclick=()=>send()
+async function send(choice=null,spoken='',action=null){
+  const previous=offer,selection=token,id=round
+  reset()
+  lock(true)
+  el('heard').textContent=spoken
+  el('info').textContent=action==='confirm'?'Saving demo booking…':'Checking CarePlus…'
+  try{
+    const start=performance.now()
+    const body=action?{token:selection,action}:doctor()?{doctor:doctor(),lang:lang.value,choice,offer:previous}:
+      {question:el('question').textContent,lang:lang.value,session:crypto.randomUUID()}
+    const r=await fetch(action?'/api/v8/decision':doctor()?'/api/v8/availability':'/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    const data=await r.json()
+    if(id!==round)return
+    if(!r.ok||!data.reply) throw Error()
+    el('reply').textContent=data.reply
+    el('info').textContent=(data.reference?'Demo booking saved · '+data.reference:data.replyModel||'CarePlus')+' · '+((performance.now()-start)/1000).toFixed(1)+' s'
+    offer=data.offer||null
+    token=data.token||null
+    if(token){
+      for(const decision of ['confirm','discard']){
+        const btn=document.createElement('button')
+        btn.textContent=decision==='confirm'?'Confirm demo booking':'Discard selection'
+        btn.onclick=()=>send(null,'',decision)
+        el('choices').append(btn)
+      }
+    }
+    offer?.times.forEach((time,i)=>{
+      const btn=document.createElement('button')
+      btn.textContent=(i+1)+' · '+time+' IST'
+      btn.style.marginRight='8px'
+      btn.onclick=()=>send(i)
+      el('choices').append(btn)
+    })
+    play.disabled=!window.speechSynthesis
+    if(play.disabled) el('audio').textContent='Speech playback is unavailable in this browser.'
+  }catch{if(id===round){el('info').textContent='Could not verify the result. Check availability again.';stopCall()}}
+  finally{if(id===round){if(active)speak(el('reply').textContent);else lock(false)}}
+}
+function stopCall(){
+  round++
+  active=false
+  releaseMic()
+  call.textContent='Start voice call'
+  recognizer?.abort()
+  recognizer=null
+  window.speechSynthesis?.cancel()
+  lock(false)
+}
+call.onclick=()=>{
+  if(active){stopCall();reset();el('heard').textContent='Call ended.';return}
+  reset()
+  active=true
+  call.textContent='End call'
+  startListening()
+}
+mic.onclick=()=>startListening()
+function listen(){
+  const id=round
+  window.speechSynthesis?.cancel()
+  const rec=new Recognition()
+  recognizer=rec
+  rec.lang=lang.value+'-IN'
+  rec.continuous=false
+  rec.interimResults=true
+  rec.maxAlternatives=5
+  if(usePhrases&&'phrases' in rec&&window.SpeechRecognitionPhrase){
+    try{
+      for(const o of Array.from(service.options)){
+        if(o.value.startsWith('Dr. '))rec.phrases.push(new window.SpeechRecognitionPhrase('Doctor '+o.value.slice(4),4))
+      }
+    }catch{/* Some browsers expose phrases without supporting contextual biasing. */}
+  }
+  lock(true)
+  let text=''
+  el('heard').textContent='Listening…'
+  let lastVoice=0,final=false,started=false,alternatives=[],settle=null,uncertain=false
+  const samples=new Float32Array(1024)
+  if(meter)watch=setInterval(()=>{
+    if(!meter||recognizer!==rec||context.state!=='running')return
+    meter.getFloatTimeDomainData(samples)
+    let energy=0
+    for(const v of samples)energy+=v*v
+    if(Math.sqrt(energy/samples.length)>.018){lastVoice=performance.now();return}
+    if(started&&text&&lastVoice&&performance.now()-lastVoice>=silenceMs){
+      // Stop capture, but let recognition correct a partial name before routing.
+      clearInterval(watch)
+      settle=setTimeout(()=>finish(),900)
+      try{rec.stop()}catch{/* onend or the timeout completes this turn */}
+    }
+  },20)
+  rec.onspeechstart=()=>{if(recognizer===rec){started=true;lastVoice=performance.now()}}
+  rec.onresult=e=>{
+    if(recognizer!==rec)return
+    const result=e.results[e.resultIndex||0]
+    if(!result)return
+    if(!started){started=true;lastVoice=performance.now()}
+    final=result.isFinal!==false
+    uncertain=!!result[0].confidence&&result[0].confidence<.15
+    text=result[0].transcript.trim()
+    alternatives=Array.from(result).slice(1).map(r=>r.transcript.trim())
+    el('heard').textContent=text||'Listening…'
+    if(final)finish()
+  }
+  rec.onerror=e=>{
+    if(id!==round||recognizer!==rec)return
+    if(usePhrases&&e.error==='phrases-not-supported'){
+      usePhrases=false
+      recognizer=null
+      clearInterval(watch)
+      clearTimeout(settle)
+      restart=setTimeout(()=>{if(id===round)listen()},100)
+      return
+    }
+    if(e.error==='no-speech'){text='';finish();return}
+    text='';el('heard').textContent='Speech input unavailable: '+e.error;stopCall()
+  }
+  rec.onend=()=>finish(true)
+  function finish(ended=false){
+    if(id!==round||recognizer!==rec)return
+    clearInterval(watch)
+    clearTimeout(settle)
+    recognizer=null
+    if(!ended)rec.abort()
+    if(!active)releaseMic()
+    lock(false)
+    if(!text){
+      if(active){lock(true);restart=setTimeout(()=>{if(id===round)listen()},100);return}
+      if(el('heard').textContent==='Listening…') el('heard').textContent='No speech detected. Try again.'
+      stopCall()
+      return
+    }
+    const q=text.toLowerCase().replace(/[.?!।,]/g,'').replace(/\s+/g,' ').trim()
+    if(/^(?:yes )?(?:please )?confirm(?: it| (?:the |my )?(?:booking|appointment))?(?: please)?$|^(?:पुष्टि करें|कन्फर्म|कन्फर्म कर दो|कन्फर्म करें)$/.test(q)){
+      if(token&&final&&!uncertain)return send(null,text,'confirm')
+      const message=token
+        ?(lang.value==='hi'?'कृपया फिर से पुष्टि करें बोलें।':'I missed your confirmation. Please say confirm again.')
+        :(lang.value==='hi'?'कोई बुकिंग लंबित नहीं है। पहले समय चुनें।':'No booking is pending. Select a time first.')
+      el('heard').textContent=message
+      if(active)speak(message)
+      return
+    }
+    if(uncertain){
+      if(doctorQuestion.test(q))return clarifyDoctor(text)
+      if(active)speak(lang.value==='hi'?'फिर से बोलें।':'I missed that. Say it once more?')
+      return
+    }
+    if(suggestion&&/^(yes|yes please|yeah|correct|right|हाँ|हां|जी|जी हाँ)$/.test(q)){
+      service.value=suggestion.value
+      return send(null,text)
+    }
+    if(suggestion&&/^(no|nope|नहीं)$/.test(q)){
+      suggestion=null
+      el('heard').textContent='Choose a doctor below.'
+      if(active)speak(lang.value==='hi'?'किस डॉक्टर का समय देखूँ?':'Which doctor should I check?')
+      return
+    }
+    if(/^(repeat( that)?|say that again|slower|faster|दोहराएं|धीरे|तेज)$/.test(q)&&el('reply').textContent){
+      if(/slower|धीरे/.test(q))speed=Math.max(.8,speed-.1)
+      if(/faster|तेज/.test(q))speed=Math.min(1,speed+.1)
+      return speak(el('reply').textContent)
+    }
+    if(['stop','end call','कॉल बंद करें'].includes(q)){stopCall();reset();return}
+    if(token&&['cancel','रद्द करें'].includes(q))return send(null,text,'discard')
+    const index=/^(first( one)?|one|1|पहला( वाला)?)$/.test(q)?0:/^(second( one)?|two|2|दूसरा( वाला)?)$/.test(q)?1:-1
+    if(index>=0&&offer?.times[index]) return send(index,text)
+    let item=requestedService(q)
+    if(!item&&doctorQuestion.test(q)&&!(/\b(?:not|cancel|except|or|instead|and)\b|नहीं|रद्द| या /.test(q))){
+      const candidates=new Set(alternatives.map(requestedService).filter(o=>o?.value.startsWith('Dr. ')))
+      if(candidates.size===1)item=[...candidates][0]
+    }
+    if(offer&&item?.value===service.value&&timeChoice(text,offer.times)>=0)
+      return send(timeChoice(text,offer.times),text)
+    if(item){service.value=item.value;return send(null,text)}
+    if(doctorQuestion.test(q)||suggestion)return clarifyDoctor(text)
+    if(offer){
+      const i=timeChoice(text,offer.times)
+      if(i>=0)return send(i,text)
+      const msg=lang.value==='hi'?offer.times.join(' या ')+' में से कौन सा समय चाहिए?':'Did you mean '+offer.times.join(' or ')+'?'
+      el('heard').textContent=text+' — '+msg
+      if(active)speak(msg)
+      return
+    }
+    clarifyDoctor(text)
+  }
+  try{rec.start()}catch{
+    try{rec.phrases.length=0;rec.start()}catch{stopCall();el('heard').textContent='Could not start the microphone.'}
+  }
+}
+play.onclick=()=>speak(el('reply').textContent)
+function speak(text){
+  const id=round
+  if(active)lock(true)
+  speechSynthesis.cancel()
+  const spoken=text.replace(/(\d{4})-(\d{2})-(\d{2})/g,(_,y,m,d)=>new Date(+y,+m-1,+d).toLocaleDateString(lang.value+'-IN',{weekday:'long',month:'long',day:'numeric'}))
+    .replace(/\b(\d\d):(\d\d)\b/g,(_,h,m)=>lang.value==='en'?((+h%12||12)+(m==='00'?'':':'+m)+(+h>=12?' PM':' AM')):((+h%12||12)+(m==='00'?'':':'+m)))
+  const u=new SpeechSynthesisUtterance(spoken)
+  u.lang=lang.value+'-IN'
+  u.rate=Math.max(.88,Math.min(1.05,speed))
+  u.pitch=1.04
+  function score(v){
+    const n=v.name.toLowerCase()
+    return (/neerja|swara|ananya|aria|ava|jenny|samantha/.test(n)?10:0)+
+      (/natural|online|neural/.test(n)?8:0)+(n.includes('google')?6:0)+
+      (v.lang.toLowerCase()===u.lang.toLowerCase()?5:0)+(n.includes('female')?2:0)-
+      (/espeak|compact/.test(n)?10:0)
+  }
+  u.voice=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang.value)).sort((a,b)=>score(b)-score(a))[0]||null
+  u.onend=()=>{if(active&&id===round){if(stream)listen();else startListening()}}
+  u.onerror=()=>{if(id===round){el('audio').textContent='Check your browser voice settings for '+u.lang;stopCall()}}
+  speechSynthesis.speak(u)
+}
+window.addEventListener('pagehide',stopCall)
+</script></html>

@@ -1,0 +1,92 @@
+[
+  {
+    "language": "English",
+    "question": "My leg hurts.",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Acknowledge the pain and offer to check doctor availability. No medical advice. Do not invent facts. Caller: My leg hurts.",
+    "reply": "Oh, that sounds painful. Let me check if any doctors have availability for you.",
+    "seconds": 5.59,
+    "tokens": 18,
+    "short": true,
+    "peak_mib": 4410
+  },
+  {
+    "language": "English",
+    "question": "When can I see Dr Rao?",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Verified Dr Rao slots today: 16:30 and 17:15. Offer both exactly as written. Do not invent facts. Caller: When can I see Dr Rao?",
+    "reply": "Verified Dr Rao slots today are 16:30 and 17:15.",
+    "seconds": 4.22,
+    "tokens": 21,
+    "short": true,
+    "peak_mib": 4416
+  },
+  {
+    "language": "English",
+    "question": "Book the second one.",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 16:30 and 17:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Book the second one.",
+    "reply": "Okay, let’s confirm 17:15 for you. Is that correct?",
+    "seconds": 4.03,
+    "tokens": 20,
+    "short": true,
+    "peak_mib": 4416
+  },
+  {
+    "language": "Hindi",
+    "question": "मेरे पैर में दर्द है।",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Acknowledge the pain and offer to check doctor availability. No medical advice. Do not invent facts. Caller: मेरे पैर में दर्द है।",
+    "reply": "ओह, मुझे सुनकर दुख हुआ। मैं डॉक्टर की उपलब्धता जांच कर देखती हूँ।",
+    "seconds": 3.56,
+    "tokens": 18,
+    "short": true,
+    "peak_mib": 4416
+  },
+  {
+    "language": "Hindi",
+    "question": "डॉ. राव से कब मिल सकता हूँ?",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Verified Dr Rao slots today: 16:30 and 17:15. Offer both exactly as written. Do not invent facts. Caller: डॉ. राव से कब मिल सकता हूँ?",
+    "reply": "डॉ. राव के लिए आज 16:30 और 17:15 के स्लॉट उपलब्ध हैं।",
+    "seconds": 6.0,
+    "tokens": 26,
+    "short": true,
+    "peak_mib": 4418
+  },
+  {
+    "language": "Hindi",
+    "question": "दूसरा समय बुक कर दो।",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 16:30 and 17:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: दूसरा समय बुक कर दो।",
+    "reply": "ठीक है, 17:15 का समय चुना है। क्या यह समय ठीक है?",
+    "seconds": 4.23,
+    "tokens": 21,
+    "short": true,
+    "peak_mib": 4418
+  },
+  {
+    "language": "Kannada",
+    "question": "ನನ್ನ ಕಾಲು ನೋಯುತ್ತಿದೆ.",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Kannada, under 20 words. Acknowledge the pain and offer to check doctor availability. No medical advice. Do not invent facts. Caller: ನನ್ನ ಕಾಲು ನೋಯುತ್ತಿದೆ.",
+    "reply": "ಕ್ಷಮಿಸಿ, ನಿಮಗೆ ನೋವಾಗುತ್ತಿದೆ ಎಂದು ಕೇಳಿ. ನಾನು ವೈದ್ಯರು disponibilités ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ.",
+    "seconds": 10.46,
+    "tokens": 26,
+    "short": true,
+    "peak_mib": 4418
+  },
+  {
+    "language": "Kannada",
+    "question": "ಡಾ. ರಾವ್ ಅವರನ್ನು ಯಾವಾಗ ಭೇಟಿಯಾಗಬಹುದು?",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Kannada, under 20 words. Verified Dr Rao slots today: 16:30 and 17:15. Offer both exactly as written. Do not invent facts. Caller: ಡಾ. ರಾವ್ ಅವರನ್ನು ಯಾವಾಗ ಭೇಟಿಯಾಗಬಹುದು?",
+    "reply": "ಡಾ. ರಾವ್ ಅವರನ್ನು ಇಂದು ಸಂಜೆ 4:30 ಅಥವಾ 5:15 ಕ್ಕೆ ಭೇಟಿಯಾಗಬಹುದು.",
+    "seconds": 4.8,
+    "tokens": 29,
+    "short": true,
+    "peak_mib": 4419
+  },
+  {
+    "language": "Kannada",
+    "question": "ಎರಡನೇ ಸಮಯ ಬುಕ್ ಮಾಡಿ.",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Kannada, under 20 words. Previous options: 16:30 and 17:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: ಎರಡನೇ ಸಮಯ ಬುಕ್ ಮಾಡಿ.",
+    "reply": "ಕ್ಷಮಿಸಿ, ನೀವು ಆಯ್ಕೆಯ ಸಮಯ conferma ಮಾಡಲು ಬಯಸುತ್ತೀರಾ? (Kshamasī, nīvu oḷyeyya samayata conferma bālyasuttīra?)",
+    "seconds": 5.68,
+    "tokens": 43,
+    "short": true,
+    "peak_mib": 4419
+  }
+]

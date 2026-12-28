@@ -8,7 +8,7 @@ Start here on a new laptop. The backup contains the working source and V8 adapte
 2. Create a Python virtual environment named `.venv` and install `requirements-server.txt`. Install Node 22.22 or later. In `web/call` run `npm ci` then `npm run build`. Return to the project root.
 3. Copy `model-backup/vani-v8` into `.runtime/vani-v8`. Use a compatible NVIDIA machine for model inference. Create a separate `.venv-training` and use the captured package versions in `model-backup/training-packages.txt` as a reference. Install the appropriate CUDA build of PyTorch for that machine.
 4. Run `.\.venv-training\Scripts\python.exe ai/download.py` with internet access. It downloads pinned Gemma and Qwen bases. Only Gemma 3 4B is needed by V8. The adapter alone cannot serve requests.
-5. Follow [local startup](ai/LOCAL_V8.md). Test English first, ask when Dr. Sharma is available, then say �Book the second one�. Use fictional details. Verify Hindi switching and test cancelling a bed hold at OTP.
+5. Follow [local startup](ai/LOCAL_V8.md). Test English first, ask when Dr. Sharma is available, then say “Book the second one”. Use fictional details. Verify Hindi switching and test cancelling a bed hold at OTP.
 
 ## Pending work in order
 
@@ -20,4 +20,3 @@ Start here on a new laptop. The backup contains the working source and V8 adapte
 - Provision private inference if online V8 is needed. Measure latency, load and fallback behavior. Review data handling, obtain hospital approval, rehearse rollback and supervise the pilot.
 
 See [production status](PRODUCTION_STATUS.md) for test results, known incidents, commands and release checks. The last local run passed 200 Python and 53 client tests plus standalone SQLite reservation checks. No new production deployment was made.
-

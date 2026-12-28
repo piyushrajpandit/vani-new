@@ -1,0 +1,141 @@
+{
+  "installCommand": "npm install",
+  "rewrites": [
+    {
+      "source": "/api/transcribe",
+      "destination": "https://vani-rfih.onrender.com/api/transcribe"
+    },
+    {
+      "source": "/phone",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/api/booking-form/submit",
+      "destination": "https://vani-rfih.onrender.com/api/booking-form/submit"
+    },
+    {
+      "source": "/api/booking-form",
+      "destination": "https://vani-rfih.onrender.com/api/booking-form"
+    },
+    {
+      "source": "/api/qr",
+      "destination": "https://vani-rfih.onrender.com/api/qr"
+    },
+    {
+      "source": "/api/checkin/qr",
+      "destination": "https://vani-rfih.onrender.com/api/checkin/qr"
+    },
+    {
+      "source": "/api/checkin",
+      "destination": "https://vani-rfih.onrender.com/api/checkin"
+    },
+    {
+      "source": "/api/whisper",
+      "destination": "https://vani-rfih.onrender.com/api/whisper"
+    },
+    {
+      "source": "/api/staff/delay",
+      "destination": "https://vani-rfih.onrender.com/api/staff/delay"
+    },
+    {
+      "source": "/api/call-detail",
+      "destination": "https://vani-rfih.onrender.com/api/call-detail"
+    },
+    {
+      "source": "/api/livekit/token",
+      "destination": "https://vani-rfih.onrender.com/api/livekit/token"
+    },
+    {
+      "source": "/api/twilio/call-me",
+      "destination": "https://vani-rfih.onrender.com/api/twilio/call-me"
+    },
+    {
+      "source": "/api/evals",
+      "destination": "https://vani-rfih.onrender.com/api/evals"
+    },
+    {
+      "source": "/ready",
+      "destination": "https://vani-rfih.onrender.com/ready"
+    },
+    {
+      "source": "/api/queue-count",
+      "destination": "https://vani-rfih.onrender.com/api/queue-count"
+    },
+    {
+      "source": "/api/ask",
+      "destination": "https://vani-rfih.onrender.com/api/ask"
+    },
+    {
+      "source": "/api/prefetch",
+      "destination": "https://vani-rfih.onrender.com/api/prefetch"
+    },
+    {
+      "source": "/api/voice",
+      "destination": "https://vani-rfih.onrender.com/api/voice"
+    },
+    {
+      "source": "/api/call",
+      "destination": "https://vani-rfih.onrender.com/api/call"
+    },
+    {
+      "source": "/api/end",
+      "destination": "https://vani-rfih.onrender.com/api/end"
+    },
+    {
+      "source": "/api/session",
+      "destination": "https://vani-rfih.onrender.com/api/session"
+    },
+    {
+      "source": "/api/create-order",
+      "destination": "https://vani-rfih.onrender.com/api/create-order"
+    },
+    {
+      "source": "/api/verify-payment",
+      "destination": "https://vani-rfih.onrender.com/api/verify-payment"
+    },
+    {
+      "source": "/api/payment-status",
+      "destination": "https://vani-rfih.onrender.com/api/payment-status"
+    },
+    {
+      "source": "/api/payment",
+      "destination": "https://vani-rfih.onrender.com/api/payment"
+    },
+    {
+      "source": "/api/reminders",
+      "destination": "https://vani-rfih.onrender.com/api/reminders"
+    },
+    {
+      "source": "/api/reminders/respond",
+      "destination": "https://vani-rfih.onrender.com/api/reminders/respond"
+    },
+    {
+      "source": "/api/notify",
+      "destination": "https://vani-rfih.onrender.com/api/notify"
+    },
+    {
+      "source": "/api/desk",
+      "destination": "https://vani-rfih.onrender.com/api/desk"
+    },
+    {
+      "source": "/api/manual",
+      "destination": "https://vani-rfih.onrender.com/api/manual"
+    },
+    {
+      "source": "/api/staff",
+      "destination": "https://vani-rfih.onrender.com/api/staff"
+    },
+    {
+      "source": "/api/waitlist",
+      "destination": "https://vani-rfih.onrender.com/api/waitlist"
+    },
+    {
+      "source": "/api/directory",
+      "destination": "https://vani-rfih.onrender.com/api/directory"
+    }
+  ]
+}

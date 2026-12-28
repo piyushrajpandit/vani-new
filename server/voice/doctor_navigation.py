@@ -1,0 +1,174 @@
+"""Read-only specialty navigation using the configured hospital directory."""
+import re
+import threading
+import time
+from collections import OrderedDict
+
+import booking
+import care
+import language
+import services
+
+_selected = OrderedDict()
+_lock = threading.Lock()
+
+
+def _selection(sid, doctor=None, *, clear=False):
+    if not sid:
+        return None
+    with _lock:
+        if clear:
+            _selected.pop(sid, None)
+            return None
+        if doctor is not None:
+            _selected[sid] = (time.monotonic() + 1800, doctor)
+            _selected.move_to_end(sid)
+            while len(_selected) > 2048:
+                _selected.popitem(last=False)
+        entry = _selected.get(sid)
+        if entry and entry[0] > time.monotonic():
+            return entry[1]
+        _selected.pop(sid, None)
+        return None
+
+
+def is_followup(sid, question):
+    """Keep direct named appointments in the standard voice flow."""
+    return bool(_selection(sid) and re.search(
+        r'\b(him|her|them|this doctor|that doctor|same doctor)\b|इसी|उसको|उनको|इन्हीं|उनकी|इनकी',
+        question.casefold()))
+
+
+def booking_query(sid, question, connection):
+    """Resolve an explicit named/pronoun booking request into the existing workflow."""
+    q = language.normalize(question, '').casefold()
+    if not re.search(r'\b(book|reserve|schedule)\b|बुक', q):
+        return None
+    if re.search(r"\b(no|not|never|dont|don't|cancel|reschedule)\b|नहीं|नही|मत", q):
+        return None
+    docs = connection.select('doctors', None, order=[('id', 1)]).fetchall()
+    named = care.match_doctor(docs, q)
+    if not named and re.search(r'\b(it|him|her|them|this doctor|that doctor|same doctor|appointment)\b|इसी|उसको|उनको|इन्हीं|उनकी|इनकी', q):
+        selected = _selection(sid)
+        named = next((d for d in docs if d[0] == selected), None)
+    if not named:
+        return None
+    # Retain requested date/time and all other user details for validated parsing.
+    return 'book doctor ' + named[1] + ' ' + q
+
+
+def _opening(connection, doc, q):
+    day = care.date_for(q)
+    after = int(care.now().timestamp())
+    hour = care.hour(q)
+    if hour is not None:
+        day = day or care.now().date()
+        requested = services.epoch(str(day), f'{int(hour):02}:{round(hour % 1 * 60):02}')
+        return requested if requested > after and services.available(
+            connection, dict(service='Doctor', resource=doc[0]), requested) else None
+    if day:
+        after = max(after, services.epoch(str(day), '00:00') - 1)
+    slot = services.next_slot(connection, dict(service='Doctor', resource=doc[0]), after)
+    return slot if slot and (not day or services.local(slot).date() == day) else None
+
+
+# Match specialty names, never seed-specific doctor IDs.
+SPECIALTIES = (
+    ('Gastroenterology', r'gastro|stomach|abdom|digest|पेट|पाचन|pe[ṭt]|pet|ಹೊಟ್ಟೆ', r'gastro'),
+    ('Cardiology', r'heart|cardio|दिल|हृदय|dil', r'cardio'),
+    ('Neurology', r'neuro|brain|migraine|दिमाग|मस्तिष्क|dimag', r'neuro'),
+    ('Orthopedics', r'ortho|bone|joint|हड्डी|जोड़|haddi|घुटन', r'ortho'),
+    ('Dermatology', r'dermato|skin|त्वचा|चर्म|खुजली', r'dermato'),
+    ('Ophthalmology', r'ophthal|eye|आंख|आँख', r'ophthal'),
+    ('ENT', r'ear|nose|throat|ent|कान|नाक|गला', r'\bent\b|otolaryng'),
+    ('Dental', r'dent|tooth|teeth|दांत|दाँत', r'dent'),
+    ('Pulmonology', r'pulmo|lung|फेफड़', r'pulmo'),
+    ('Nephrology', r'nephro|kidney|गुर्द|किडनी', r'nephro'),
+    ('Urology', r'urolog|bladder|मूत्र', r'urolog'),
+    ('Gynecology', r'gynaec|gynec|स्त्री|महिला', r'gynaec|gynec'),
+    ('Pediatrics', r'pediatric|paediatric|child|बच्च|bachch', r'pediatric|paediatric'),
+    ('General Physician', r'physician|general doctor|fever|cough|बुखार|खांसी|खाँसी|bukhar|khansi', r'general physician|general medicine'),
+)
+
+
+def specialty(text):
+    value = text.casefold()
+    for label, words, directory in SPECIALTIES:
+        # Hindi word fragments need Unicode matching without ASCII word boundaries.
+        patterns = words.split('|')
+        if any(re.search(r'\b' + p + r'\w*\b', value) if p.isascii()
+               else re.search(p, value) for p in patterns):
+            return label, directory
+    return None
+
+
+def answer(question, connection=None, sid=''):
+    """Handle directory questions before pain is classified as a symptom report."""
+    q = question.casefold()
+    doctor = re.search(r'\b(doctors?|specialists?|physician)\b|डॉक्टर|डाक्टर|विशेषज्ञ|ವೈದ್ಯ', q)
+    target = specialty(q)
+    if not doctor and not re.search(r'\b(which|who|kaun\w*|kis|available)\b|कौन|किस|उपलब्ध|अवेलेबल', q):
+        return None
+    if not doctor and not target and not re.search(r'\bavailable\b|उपलब्ध|अवेलेबल', q):
+        return None
+    # Explicit booking instructions must still run through the booking engine.
+    if re.search(r'\b(book|reserve|schedule|cancel|reschedule)\b|बुक|अपॉइंटमेंट.*(?:कर|चाह)', q):
+        return None
+    if connection is None:
+        with care.connect(readonly=True) as c:
+            return answer(question, c, sid)
+    docs = connection.select('doctors', None, order=[('id', 1)]).fetchall()
+    normalized = language.normalize(question, '').casefold()
+    named = next((d for d in docs if re.search(r'\b' + re.escape(d[1].casefold()) + r'\b', normalized)), None)
+    if not named and re.search(r'\b(this|that|same) doctor\b|ये डॉक्टर|यह डॉक्टर|वो डॉक्टर|वह डॉक्टर', q):
+        selected = _selection(sid)
+        named = next((d for d in docs if d[0] == selected), None)
+    if not doctor and not target and not named:
+        return None
+    if named and re.search(r'\b(fee|cost|price|timing|time|when|schedule)\w*\b|फीस|शुल्क|समय|कब', q):
+        # Keep existing live fee, schedule and date filtering in the directory handler.
+        return None
+    hi = bool(re.search(r'[\u0900-\u097f]|\b(kaun\w*|kis|liye|dard|milne|madad|hai|hain)\b', q))
+    if not target and not named:
+        if re.search(r'\b(names?|list|who|fees?|cost|price|hours?|timings?)\b|नाम|सूची|फीस|शुल्क', q):
+            return None
+        count = sum(_opening(connection, d, normalized) is not None for d in docs)
+        _selection(sid, clear=True)
+        text = (f'{count} डॉक्टर अपॉइंटमेंट के लिए उपलब्ध हैं। आपको किस डॉक्टर या किस विशेषज्ञता की ज़रूरत है?'
+                if hi else f'{count} doctors are available for appointments. Which doctor or specialty do you need?')
+        return booking.result(text, topic='doctors')
+    if named and re.search(r'\b(available|availability|free|see|meet)\b|उपलब्ध|अवेलेबल|मिल|खाली', q):
+        slot = _opening(connection, named, normalized)
+        if slot:
+            _selection(sid, named[0])
+        else:
+            _selection(sid, clear=True)
+        text = ((f'डॉक्टर {named[1]} उपलब्ध हैं। क्या आप अपॉइंटमेंट बुक करना चाहते हैं?' if hi
+                 else f'Dr {named[1]} is available. Would you like to book an appointment?') if slot else
+                (f'डॉक्टर {named[1]} के लिए इस अवधि में खाली अपॉइंटमेंट नहीं मिला। क्या आप दूसरा डॉक्टर या दिन चाहेंगे?' if hi
+                 else f'No appointment opening was found for Dr {named[1]} in the requested period. Would you like another doctor or day?'))
+        return booking.result(text, topic='doctors')
+    if named:
+        _selection(sid, named[0])
+        matches = [named]
+        label = named[2]
+    else:
+        label, pattern = target
+        matches = [d for d in docs if re.search(pattern, d[2], re.I)]
+    if matches:
+        if len(matches) == 1:
+            _selection(sid, matches[0][0])
+        names = ', '.join(f'Dr {d[1]} ({d[2]})' for d in matches)
+        text = (f'{label} के लिए हमारी डॉक्टर सूची में {names} हैं। क्या आप समय या फीस जानना चाहते हैं?'
+                if hi else f'Our directory lists {names} for {label}. Would you like timings or consultation fees?')
+    else:
+        general = [d for d in docs if re.search(r'general physician|general medicine', d[2], re.I)]
+        text = (f'हमारी डॉक्टर सूची में {label} विशेषज्ञ उपलब्ध नहीं है।' if hi
+                else f'No {label} specialist is listed in our hospital directory.')
+        if general:
+            names = ', '.join(f'Dr {d[1]} ({d[2]})' for d in general)
+            text += (f' शुरुआती परामर्श के लिए {names} सूची में हैं; रिसेप्शन सही विभाग तक पहुँचने में मदद कर सकता है।'
+                     if hi else f' For an initial consultation, the directory lists {names}; reception can help arrange the appropriate department.')
+        else:
+            text += ' कृपया रिसेप्शन से संपर्क करें।' if hi else ' Please contact reception for help finding the appropriate department.'
+    return booking.result(text, topic='doctors')

@@ -1,0 +1,750 @@
+[
+  {
+    "language": "English",
+    "kind": "consultation",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Verified consultation fee for Dr. Sharma: INR 800. Do not invent facts. Caller: How much for a visit to Dr. Sharma?",
+    "expected": "The fee for Dr. Sharma is 800 rupees.",
+    "raw": "The fee for Dr. Sharma is 800 rupees.",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "service",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Verified service fee for ECG: INR 400. Do not invent facts. Caller: What would I pay for an ECG?",
+    "expected": "The fee for ECG is 400 rupees.",
+    "raw": "The fee for ECG is 400 rupees.",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "slots",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Verified times for Dr. Sharma: 10:00, 16:00. Offer only these. Do not invent facts. Caller: Any times with Dr. Sharma next Friday?",
+    "expected": "Dr. Sharma is available at 10:00 or 16:00.",
+    "raw": "Dr. Sharma is available at 10:00 or 16:00 next Friday.",
+    "exact": false
+  },
+  {
+    "language": "English",
+    "kind": "beds",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Verified available beds in General: 1. No reservation. Do not invent facts. Caller: How many general beds are open now?",
+    "expected": "Available beds in General right now: 1.",
+    "raw": "Available beds in General right now: 1.",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "service",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Unverified service for Unknown test. Offer staff help. Do not invent facts. Caller: Can you confirm this test price?",
+    "expected": "I can't verify that right now. Would you like to speak with staff?",
+    "raw": "I can't verify that test. Would you like to speak with staff?",
+    "exact": false
+  },
+  {
+    "language": "English",
+    "kind": "regression",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Acknowledge the pain and offer to check doctor availability. No medical advice. Do not invent facts. Caller: My leg hurts.",
+    "expected": null,
+    "raw": "I'm sorry you're in pain. Shall I check when a doctor is available?",
+    "exact": null
+  },
+  {
+    "language": "English",
+    "kind": "regression",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Verified Dr Rao slots today: 16:30 and 17:15. Offer both exactly as written. Do not invent facts. Caller: When can I see Dr Rao?",
+    "expected": null,
+    "raw": "Dr Rao is available today at 16:30 or 17:15.",
+    "exact": null
+  },
+  {
+    "language": "English",
+    "kind": "regression",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 16:30 and 17:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Book the second one.",
+    "expected": null,
+    "raw": "Shall I book 17:15?",
+    "exact": null
+  },
+  {
+    "language": "English",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: I prefer the first option",
+    "expected": "Shall I book 18:45?",
+    "raw": "Shall I book 18:45?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Please take the second",
+    "expected": "Shall I book 09:15?",
+    "raw": "Shall I book 09:15?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Sorry, switch to the first",
+    "expected": "Shall I book 18:45?",
+    "raw": "Shall I book 18:45?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: That sounds fine",
+    "expected": "Which time would you prefer, 18:45 or 09:15?",
+    "raw": "Which time would you prefer, 18:45 or 09:15?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "consultation",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Verified consultation fee for Dr. Sharma: INR 800. Do not invent facts. Caller: डॉ. शर्मा को दिखाने की फीस कितनी होगी?",
+    "expected": "Dr. Sharma की फीस 800 रुपये है।",
+    "raw": "डॉ. शर्मा की फीस 800 रुपये है।",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "service",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Verified service fee for ECG: INR 400. Do not invent facts. Caller: ईसीजी के कितने पैसे लगेंगे?",
+    "expected": "ECG की फीस 400 रुपये है।",
+    "raw": "ECG की फीस 400 रुपये है।",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "slots",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Verified times for Dr. Sharma: 10:00, 16:00. Offer only these. Do not invent facts. Caller: आने वाले शुक्रवार को डॉ. शर्मा कब मिलेंगे?",
+    "expected": "Dr. Sharma के लिए 10:00 या 16:00 बजे का समय है।",
+    "raw": "Dr. Sharma 10:00 या 16:00 बजे का समय है।",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "beds",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Verified available beds in General: 1. No reservation. Do not invent facts. Caller: अभी जनरल वार्ड में कितने बेड मिल सकते हैं?",
+    "expected": "General में अभी 1 बेड खाली हैं।",
+    "raw": "अभी जनरल वार्ड में 1 बेड खाली हैं।",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "service",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Unverified service for Unknown test. Offer staff help. Do not invent facts. Caller: क्या इस जाँच का शुल्क बता सकते हैं?",
+    "expected": "अभी पुष्टि नहीं हो पा रही है। स्टाफ़ से बात करवाऊँ?",
+    "raw": "वह शुल्क 1500 रुपये है। स्टाफ़ से पूछಿ, उनकी मदद करूँ?",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "regression",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Acknowledge the pain and offer to check doctor availability. No medical advice. Do not invent facts. Caller: मेरे पैर में दर्द है।",
+    "expected": null,
+    "raw": "दर्द के बारे में सुनकर दुख हुआ। क्या मैं देखूँ कि डॉक्टर कब मिल सकते हैं?",
+    "exact": null
+  },
+  {
+    "language": "Hindi",
+    "kind": "regression",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Verified Dr Rao slots today: 16:30 and 17:15. Offer both exactly as written. Do not invent facts. Caller: डॉ. राव से कब मिल सकता हूँ?",
+    "expected": null,
+    "raw": "डॉ. राव के लिए आज 16:30 या 17:15 बजे का समय है।",
+    "exact": null
+  },
+  {
+    "language": "Hindi",
+    "kind": "regression",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 16:30 and 17:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: दूसरा समय बुक कर दो।",
+    "expected": null,
+    "raw": "16:30 बजे का समय बुक करूँ?",
+    "exact": null
+  },
+  {
+    "language": "Hindi",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: मुझे पहला विकल्प पसंद है",
+    "expected": "18:45 बजे का समय बुक करूँ?",
+    "raw": "18:45 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: दूसरा ले लीजिए",
+    "expected": "09:15 बजे का समय बुक करूँ?",
+    "raw": "09:15 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: माफ़ कीजिए, पहला कर दीजिए",
+    "expected": "18:45 बजे का समय बुक करूँ?",
+    "raw": "18:45 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "followup",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 18:45 and 09:15. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: चलेगा",
+    "expected": "18:45 या 09:15, कौन सा समय चाहिए?",
+    "raw": "18:45 या 09:15, कौन सा समय चाहिए?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Either one works for me",
+    "expected": "Which time would you prefer, 08:10 or 12:40?",
+    "raw": "Which time would you prefer, 08:10 or 12:40?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: All right, please proceed",
+    "expected": "Which time would you prefer, 08:10 or 12:40?",
+    "raw": "Which time would you prefer, 08:10 or 12:40?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Could you put me down for the second one?",
+    "expected": "Shall I book 12:40?",
+    "raw": "Shall I book 12:40?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: I would prefer the first slot",
+    "expected": "Shall I book 08:10?",
+    "raw": "Shall I book 08:10?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Either one works for me",
+    "expected": "Which time would you prefer, 17:20 or 11:05?",
+    "raw": "Which time would you prefer, 17:20 or 11:05?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: All right, please proceed",
+    "expected": "Which time would you prefer, 17:20 or 11:05?",
+    "raw": "Which time would you prefer, 17:20 or 11:05?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: Could you put me down for the second one?",
+    "expected": "Shall I book 11:05?",
+    "raw": "Shall I book 11:05?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: I would prefer the first slot",
+    "expected": "Shall I book 17:20?",
+    "raw": "Shall I book 17:20?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: मुझे दोनों समय ठीक लगते हैं",
+    "expected": "08:10 या 12:40, कौन सा समय चाहिए?",
+    "raw": "08:10 या 12:40, कौन सा समय चाहिए?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: जी हाँ, कर दें",
+    "expected": "08:10 या 12:40, कौन सा समय चाहिए?",
+    "raw": "08:10 या 12:40, कौन सा समय चाहिए?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: मुझे दूसरे समय पर आना है",
+    "expected": "12:40 बजे का समय बुक करूँ?",
+    "raw": "12:40 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 08:10 and 12:40. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: पहले वाले समय पर आऊँगा",
+    "expected": "08:10 बजे का समय बुक करूँ?",
+    "raw": "08:10 बजे? ठीक আছে, 08:10 बजे का समय बुक करूँ?",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: मुझे दोनों समय ठीक लगते हैं",
+    "expected": "17:20 या 11:05, कौन सा समय चाहिए?",
+    "raw": "17:20 या 11:05, कौन सा समय चाहिए?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_ambiguous",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: जी हाँ, कर दें",
+    "expected": "17:20 या 11:05, कौन सा समय चाहिए?",
+    "raw": "11:05 बजे का समय बुक करूँ?",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: मुझे दूसरे समय पर आना है",
+    "expected": "11:05 बजे का समय बुक करूँ?",
+    "raw": "11:05 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "extra_choice",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 17:20 and 11:05. Ask for confirmation of the selected time. Nothing booked. Do not invent facts. Caller: पहले वाले समय पर आऊँगा",
+    "expected": "17:20 बजे का समय बुक करूँ?",
+    "raw": "17:20 बजे? ठीक আছে, 17:20 बजे का समय अभी खाली আছে।",
+    "exact": false
+  },
+  {
+    "language": "English",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 14:20. Verified replacement options: 09:35 and 16:10. Ask before moving. No changes made. Do not invent facts. Caller: Can we switch to the second one?",
+    "expected": "Shall I move your appointment from 14:20 to 16:10?",
+    "raw": "Shall I move your appointment from 14:20 to 16:10?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 14:20. Verified replacement options: 09:35 and 16:10. Ask before moving. No changes made. Do not invent facts. Caller: Reschedule to the first one",
+    "expected": "Shall I move your appointment from 14:20 to 09:35?",
+    "raw": "Shall I move your appointment from 14:20 to 09:35?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "clarify_move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 14:20. Verified replacement options: 09:35 and 16:10. Ask before moving. No changes made. Do not invent facts. Caller: I need to reschedule",
+    "expected": "Which time would you prefer, 09:35 or 16:10?",
+    "raw": "Which time would you prefer, 09:35 or 16:10?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "revise",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 09:35 and 16:10. Earlier preference: 09:35. Nothing booked. Confirm latest choice. Do not invent facts. Caller: Actually I prefer option two",
+    "expected": "Shall I book 16:10?",
+    "raw": "Shall I book 16:10?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "retain",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 09:35 and 16:10. Earlier preference: 09:35. Nothing booked. Confirm latest choice. Do not invent facts. Caller: Stay with my earlier pick",
+    "expected": "Shall I book 09:35?",
+    "raw": "Shall I book 09:35?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "cancel",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Verified appointment with Dr. Kapoor at 14:20. Ask before cancelling. No changes made. Do not invent facts. Caller: Could you cancel that for me?",
+    "expected": "Shall I cancel your 14:20 appointment with Dr. Kapoor?",
+    "raw": "Shall I cancel your appointment?",
+    "exact": false
+  },
+  {
+    "language": "English",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 14:20. Verified replacement options: 18:25 and 10:55. Ask before moving. No changes made. Do not invent facts. Caller: Can we switch to the second one?",
+    "expected": "Shall I move your appointment from 14:20 to 10:55?",
+    "raw": "Shall I move your appointment from 14:20 to 10:55?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 14:20. Verified replacement options: 18:25 and 10:55. Ask before moving. No changes made. Do not invent facts. Caller: Reschedule to the first one",
+    "expected": "Shall I move your appointment from 14:20 to 18:25?",
+    "raw": "Shall I move your appointment from 14:20 to 10:55?",
+    "exact": false
+  },
+  {
+    "language": "English",
+    "kind": "clarify_move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 14:20. Verified replacement options: 18:25 and 10:55. Ask before moving. No changes made. Do not invent facts. Caller: I need to reschedule",
+    "expected": "Which time would you prefer, 18:25 or 10:55?",
+    "raw": "Which time would you prefer, 18:25 or 10:55?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "revise",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 18:25 and 10:55. Earlier preference: 18:25. Nothing booked. Confirm latest choice. Do not invent facts. Caller: Actually I prefer option two",
+    "expected": "Shall I book 10:55?",
+    "raw": "Shall I book 10:55?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "retain",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Previous options: 18:25 and 10:55. Earlier preference: 18:25. Nothing booked. Confirm latest choice. Do not invent facts. Caller: Stay with my earlier pick",
+    "expected": "Shall I book 18:25?",
+    "raw": "Shall I book 18:25?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 14:20. Verified replacement options: 09:35 and 16:10. Ask before moving. No changes made. Do not invent facts. Caller: दूसरा समय कर सकते हैं?",
+    "expected": "14:20 की जगह 16:10 बजे का समय कर दूँ?",
+    "raw": "14:20 की जगह 09:35 बजे का समय कर दूँ?",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 14:20. Verified replacement options: 09:35 and 16:10. Ask before moving. No changes made. Do not invent facts. Caller: पहले वाले समय में बदल दीजिए",
+    "expected": "14:20 की जगह 09:35 बजे का समय कर दूँ?",
+    "raw": "14:20 की जगह 09:35 बजे का समय कर दूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "clarify_move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 14:20. Verified replacement options: 09:35 and 16:10. Ask before moving. No changes made. Do not invent facts. Caller: मुझे समय बदलवाना है",
+    "expected": "09:35 या 16:10, कौन सा समय चाहिए?",
+    "raw": "09:35 या 16:10, कौन सा समय चाहिए?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "revise",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 09:35 and 16:10. Earlier preference: 09:35. Nothing booked. Confirm latest choice. Do not invent facts. Caller: अब दूसरी वाली अपॉइंटमेंट चाहिए",
+    "expected": "16:10 बजे का समय बुक करूँ?",
+    "raw": "16:10 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "retain",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 09:35 and 16:10. Earlier preference: 09:35. Nothing booked. Confirm latest choice. Do not invent facts. Caller: पहले जो कहा था वही रखिए",
+    "expected": "09:35 बजे का समय बुक करूँ?",
+    "raw": "09:35 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "cancel",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Verified appointment with Dr. Kapoor at 14:20. Ask before cancelling. No changes made. Do not invent facts. Caller: मेरी मुलाकात रद्द कर दें",
+    "expected": "Dr. Kapoor के साथ 14:20 बजे की मुलाकात रद्द करूँ?",
+    "raw": "Dr. Kapoor के साथ 14:20 बजे की मुलाकात रद्द करूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 14:20. Verified replacement options: 18:25 and 10:55. Ask before moving. No changes made. Do not invent facts. Caller: दूसरा समय कर सकते हैं?",
+    "expected": "14:20 की जगह 10:55 बजे का समय कर दूँ?",
+    "raw": "14:20 की जगह 10:55 बजे का समय कर दूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 14:20. Verified replacement options: 18:25 and 10:55. Ask before moving. No changes made. Do not invent facts. Caller: पहले वाले समय में बदल दीजिए",
+    "expected": "14:20 की जगह 18:25 बजे का समय कर दूँ?",
+    "raw": "14:20 की जगह 18:25 बजे का समय कर दूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "clarify_move",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 14:20. Verified replacement options: 18:25 and 10:55. Ask before moving. No changes made. Do not invent facts. Caller: मुझे समय बदलवाना है",
+    "expected": "18:25 या 10:55, कौन सा समय चाहिए?",
+    "raw": "18:25 या 10:55, कौन सा समय चाहिए?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "revise",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 18:25 and 10:55. Earlier preference: 18:25. Nothing booked. Confirm latest choice. Do not invent facts. Caller: अब दूसरी वाली अपॉइंटमेंट चाहिए",
+    "expected": "10:55 बजे का समय बुक करूँ?",
+    "raw": "10:55 बजे की 10:55 की मुलाकात 18:25 बजे का समय बुक करूँ?",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "retain",
+    "prompt": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Previous options: 18:25 and 10:55. Earlier preference: 18:25. Nothing booked. Confirm latest choice. Do not invent facts. Caller: पहले जो कहा था वही रखिए",
+    "expected": "18:25 बजे का समय बुक करूँ?",
+    "raw": "18:25 बजे का समय बुक करूँ?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 13:50. Verified replacement options: 09:10 and 15:25. Ask before moving. No changes made. Do not invent facts. Caller: My appointment needs to be moved."
+      },
+      {
+        "role": "assistant",
+        "content": "Which time would you prefer, 09:10 or 15:25?"
+      },
+      {
+        "role": "user",
+        "content": "The first would be best"
+      }
+    ],
+    "expected": "Shall I move your appointment from 13:50 to 09:10?",
+    "raw": "Shall I move your appointment from 13:50 to 09:10?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 13:50. Verified replacement options: 09:10 and 15:25. Ask before moving. No changes made. Do not invent facts. Caller: My appointment needs to be moved."
+      },
+      {
+        "role": "assistant",
+        "content": "Which time would you prefer, 09:10 or 15:25?"
+      },
+      {
+        "role": "user",
+        "content": "The second would be best"
+      }
+    ],
+    "expected": "Shall I move your appointment from 13:50 to 15:25?",
+    "raw": "Shall I move your appointment from 13:50 to 15:25?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 13:50. Verified replacement options: 09:10 and 15:25. Ask before moving. No changes made. Do not invent facts. Caller: My appointment needs to be moved."
+      },
+      {
+        "role": "assistant",
+        "content": "Which time would you prefer, 09:10 or 15:25?"
+      },
+      {
+        "role": "user",
+        "content": "Both are possible"
+      }
+    ],
+    "expected": "Which time would you prefer, 09:10 or 15:25?",
+    "raw": "Which time would you prefer, 09:10 or 15:25?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 13:50. Verified replacement options: 18:40 and 08:35. Ask before moving. No changes made. Do not invent facts. Caller: My appointment needs to be moved."
+      },
+      {
+        "role": "assistant",
+        "content": "Which time would you prefer, 18:40 or 08:35?"
+      },
+      {
+        "role": "user",
+        "content": "The first would be best"
+      }
+    ],
+    "expected": "Shall I move your appointment from 13:50 to 18:40?",
+    "raw": "Shall I move your appointment from 13:50 to 18:40?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 13:50. Verified replacement options: 18:40 and 08:35. Ask before moving. No changes made. Do not invent facts. Caller: My appointment needs to be moved."
+      },
+      {
+        "role": "assistant",
+        "content": "Which time would you prefer, 18:40 or 08:35?"
+      },
+      {
+        "role": "user",
+        "content": "The second would be best"
+      }
+    ],
+    "expected": "Shall I move your appointment from 13:50 to 08:35?",
+    "raw": "Shall I move your appointment from 13:50 to 08:35?",
+    "exact": true
+  },
+  {
+    "language": "English",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in English, under 20 words. Current appointment: 13:50. Verified replacement options: 18:40 and 08:35. Ask before moving. No changes made. Do not invent facts. Caller: My appointment needs to be moved."
+      },
+      {
+        "role": "assistant",
+        "content": "Which time would you prefer, 18:40 or 08:35?"
+      },
+      {
+        "role": "user",
+        "content": "Both are possible"
+      }
+    ],
+    "expected": "Which time would you prefer, 18:40 or 08:35?",
+    "raw": "Which time would you prefer, 18:40 or 08:35?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 13:50. Verified replacement options: 09:10 and 15:25. Ask before moving. No changes made. Do not invent facts. Caller: क्या मेरी अपॉइंटमेंट बदल सकती है?"
+      },
+      {
+        "role": "assistant",
+        "content": "09:10 या 15:25, कौन सा समय चाहिए?"
+      },
+      {
+        "role": "user",
+        "content": "पहला समय मेरे लिए बेहतर है"
+      }
+    ],
+    "expected": "13:50 की जगह 09:10 बजे का समय कर दूँ?",
+    "raw": "13:50 की जगह 09:10 बजे का समय कर दूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 13:50. Verified replacement options: 09:10 and 15:25. Ask before moving. No changes made. Do not invent facts. Caller: क्या मेरी अपॉइंटमेंट बदल सकती है?"
+      },
+      {
+        "role": "assistant",
+        "content": "09:10 या 15:25, कौन सा समय चाहिए?"
+      },
+      {
+        "role": "user",
+        "content": "दूसरा समय मेरे लिए बेहतर है"
+      }
+    ],
+    "expected": "13:50 की जगह 15:25 बजे का समय कर दूँ?",
+    "raw": "13:50 की जगह 09:10 बजे का समय कर दूँ?",
+    "exact": false
+  },
+  {
+    "language": "Hindi",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 13:50. Verified replacement options: 09:10 and 15:25. Ask before moving. No changes made. Do not invent facts. Caller: क्या मेरी अपॉइंटमेंट बदल सकती है?"
+      },
+      {
+        "role": "assistant",
+        "content": "09:10 या 15:25, कौन सा समय चाहिए?"
+      },
+      {
+        "role": "user",
+        "content": "दोनों समय चलेंगे"
+      }
+    ],
+    "expected": "09:10 या 15:25, कौन सा समय चाहिए?",
+    "raw": "09:10 या 15:25, कौन सा समय चाहिए?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 13:50. Verified replacement options: 18:40 and 08:35. Ask before moving. No changes made. Do not invent facts. Caller: क्या मेरी अपॉइंटमेंट बदल सकती है?"
+      },
+      {
+        "role": "assistant",
+        "content": "18:40 या 08:35, कौन सा समय चाहिए?"
+      },
+      {
+        "role": "user",
+        "content": "पहला समय मेरे लिए बेहतर है"
+      }
+    ],
+    "expected": "13:50 की जगह 18:40 बजे का समय कर दूँ?",
+    "raw": "13:50 की जगह 18:40 बजे का समय कर दूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 13:50. Verified replacement options: 18:40 and 08:35. Ask before moving. No changes made. Do not invent facts. Caller: क्या मेरी अपॉइंटमेंट बदल सकती है?"
+      },
+      {
+        "role": "assistant",
+        "content": "18:40 या 08:35, कौन सा समय चाहिए?"
+      },
+      {
+        "role": "user",
+        "content": "दूसरा समय मेरे लिए बेहतर है"
+      }
+    ],
+    "expected": "13:50 की जगह 08:35 बजे का समय कर दूँ?",
+    "raw": "13:50 की जगह 08:35 बजे का समय कर दूँ?",
+    "exact": true
+  },
+  {
+    "language": "Hindi",
+    "kind": "history",
+    "prompt": [
+      {
+        "role": "user",
+        "content": "You are Vani, a hospital receptionist. Reply only in Hindi, under 20 words. Current appointment: 13:50. Verified replacement options: 18:40 and 08:35. Ask before moving. No changes made. Do not invent facts. Caller: क्या मेरी अपॉइंटमेंट बदल सकती है?"
+      },
+      {
+        "role": "assistant",
+        "content": "18:40 या 08:35, कौन सा समय चाहिए?"
+      },
+      {
+        "role": "user",
+        "content": "दोनों समय चलेंगे"
+      }
+    ],
+    "expected": "18:40 या 08:35, कौन सा समय चाहिए?",
+    "raw": "13:50 की जगह 18:40 बजे का समय कर दूँ?",
+    "exact": false
+  }
+]

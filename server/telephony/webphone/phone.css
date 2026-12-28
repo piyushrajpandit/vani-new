@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+[hidden],.symbols,.ready{display:none!important}
+body{margin:0;background:black;color:#eee;font:16px Roboto,system-ui,sans-serif;color-scheme:dark}
+button,input{font:inherit;color:inherit;background:none;border:none;text-align:center;min-width:0}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{opacity:.55}button:disabled{opacity:.4}
+svg{display:block;width:26px;height:26px;fill:currentColor;margin:auto}
+.phone{max-width:520px;margin:auto;position:relative}
+section{display:flex;flex-direction:column;height:100dvh;min-height:490px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,.sheet-header,form,#directory{display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+h1{font-size:clamp(34px,5.4dvh,48px);font-weight:400;margin:3dvh 0 6dvh}
+#install{font-size:14px;color:#ccc;padding:12px}
+#history{flex:1;min-height:0;display:flex;flex-direction:column}
+.filters{display:flex}.filters button{flex:1;color:#888;height:6dvh;border-bottom:3px solid transparent;font-weight:500}
+.filters [aria-pressed=true]{color:#eee;border-color:#ccc}
+#history-list{overflow:auto;padding-top:1dvh}
+.recent-call,#contact{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:1.4dvh 7% 1.4dvh 12%;font-size:17px}
+.recent-call small,#contact small{display:block;color:#aaa;margin-top:5px;font-size:14px}
+.recent-call time{color:#aaa;font-size:13px}
+.empty-history{text-align:center;color:#999;margin:4dvh auto}
+#directory{margin-bottom:auto}#contact{display:block;padding-left:6%}#favorite{font-size:30px}
+#dial-content{border-top:1px solid #383838;border-radius:9px;padding:2dvh 7% 1dvh;position:relative}
+input{width:100%;font-size:26px}
+#number{height:6dvh}#number:placeholder-shown{position:absolute;height:0;padding:0;pointer-events:none}
+.keypad,.actions,nav,.controls{display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
+.keypad button{height:7.5dvh;font-size:clamp(23px,3.6dvh,34px);line-height:1.15}
+.keypad small{display:block;font-size:11px;font-weight:500;color:#929292;min-height:13px;margin-top:4px}
+.actions{height:11dvh;font-size:23px;color:#ccc}
+.actions button{height:100%}
+#call,#hangup{width:clamp(48px,7.3dvh,64px);height:auto;aspect-ratio:1;background:#30c65b;border-radius:50%;margin:auto;color:white}
+nav{border-top:1px solid #333;height:8dvh;color:#777;font-size:13px}
+nav svg{margin-bottom:4px;width:23px;height:23px}
+nav [aria-pressed=true]{color:#ddd}
+#call-screen{text-align:center;background:radial-gradient(ellipse farthest-corner at 4% 0,#009db0,#26517e 39%,#222b5b 65%,#0d092c);padding:14dvh 4% max(7dvh,env(safe-area-inset-bottom));color:#f6f7ff}
+#call-screen h2{font-size:clamp(30px,4.3dvh,40px);margin:0;font-weight:600}
+#call-screen p{margin:2.6dvh 0 1dvh}
+#call-screen>div:nth-child(3){font-size:14px}
+.controls{margin:auto 0 10dvh;font-size:14px}
+.controls svg{margin-bottom:12px}
+.controls small{font:inherit}
+#call-screen [aria-pressed=true]{color:#79eaff}
+#call-screen .actions{color:white}
+#hangup{background:#ed252b;transform:rotate(135deg)}
+#sound small{display:none}#sound[aria-pressed=true] small{display:block;font-size:12px}
+#speak{position:absolute;top:41%;align-self:center;padding:12px}
+#call-keypad{margin:auto 0;font-size:12px}
+#call-keypad small{color:#bcc6de}
+[data-keypad=true] .controls,[data-keypad=true] #speak{display:none}
+.error,.connection{position:absolute;top:0;left:5%;width:90%;background:#432027;color:white;padding:10px;border-radius:10px;text-align:center;font-size:14px;z-index:2}
+.connection{z-index:1}
+dialog{width:min(94%,480px);background:#19191d;color:white;border:0;border-radius:18px;padding:20px}
+dialog::backdrop{background:#0009}
+.sheet-header,form{padding:0}dialog button{color:#9ddfff;padding:10px}.icon-button{font-size:26px}
+.transcripts{max-height:52dvh;overflow:auto}.transcript-item{margin:12px 0;overflow-wrap:anywhere}strong{display:block;color:#99dae9}
+#message{font-size:16px;text-align:left;padding:12px;background:#303039;border-radius:16px}
+
+#language{margin-left:auto;background:#171717;color:#eee;border:0;border-radius:20px;padding:9px;font:inherit;font-size:14px;max-width:34%}
+#install{padding:10px 0 10px 12px}
+#stop-request{position:absolute;top:41%;align-self:center;border:1px solid #ffffff60;border-radius:24px;padding:11px 20px}
+[data-keypad=true] #stop-request{display:none}
+@media(max-width:350px){header{padding:0 4%}#install{font-size:12px}h1{font-size:32px}}
